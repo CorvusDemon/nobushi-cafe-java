@@ -1,0 +1,12 @@
+# Personal documentation excluded from public repository
+*.docx
+
+# Compiled Java artifacts & IDE files
+*.class
+*.jar
+out/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
