@@ -1,62 +1,64 @@
-# Nobushi — System Zarządzania Kawiarnią
+# Nobushi — Cafe Management System
 
-Projekt **Nobushi** to aplikacja konsolowa w języku Java służąca do kompleksowego zarządzania kawiarnią/restauracją. System obsługuje zarówno klientów (gości i stałych), jak i administratorów, oferując funkcjonalności od przeglądania menu po generowanie raportów sprzedaży.
+**Nobushi** is a Java console application for managing a cafe or restaurant. It supports both customers (guests and loyalty members) and administrators, covering everything from browsing the menu and placing orders to generating sales reports.
 
----
-
-## 🚀 Kluczowe Funkcje
-
-### Dla Klientów / Gości
-- Przeglądanie menu z podziałem na kategorie (jedzenie, napoje, desery)
-- Składanie zamówień
-- System kart lojalnościowych z automatycznym naliczaniem punktów
-- Rabaty zależne od poziomu posiadanych punktów (5%, 10%, 15%)
-
-### Dla Administratorów
-- Pełne zarządzanie menu (dodawanie, edycja, usuwanie pozycji)
-- Zarządzanie bazą stałych klientów
-- Generowanie raportów sprzedaży
-- Zabezpieczony panel logowania
+> **Note:** The console UI prompts and menu items in the Java source code are written in Polish.
 
 ---
 
-## 🛠️ Struktura Projektu
+## 🚀 Key Features
 
-| Plik w `src/` | Rola |
+### For Customers & Guests
+- Browse the menu organized by category (food, drinks, desserts)
+- Place orders with itemized totals
+- Loyalty card system with automatic point accumulation
+- Tiered loyalty discounts based on accumulated points (`5%`, `10%`, `15%`)
+
+### For Administrators
+- Full menu management (add, edit, and remove menu items)
+- Registered loyalty customer database management
+- Sales report generation
+- Password-protected admin panel
+
+---
+
+## 🛠️ Project Structure
+
+| File in `src/` | Role |
 |---|---|
-| `KawiarniaApp.java` | Główna klasa uruchomieniowa i pętla menu |
-| `Administrator.java` | Logika panelu administratora |
-| `Menu.java` | Zarządzanie listą pozycji menu |
-| `PozycjaMenu.java` | Klasa bazowa pozycji menu |
-| `PozycjaJedzenie.java` | Specjalizacja pozycji dla kategorii jedzenie |
-| `PozycjaNapoj.java` | Specjalizacja pozycji dla kategorii napoje |
-| `PozycjaDeser.java` | Specjalizacja pozycji dla kategorii desery |
-| `Klient.java` | Model klienta i karty lojalnościowej |
-| `BazaKlientow.java` | Zapis i odczyt bazy stałych klientów |
-| `Zamowienie.java` | Obsługa koszyka i realizacji zamówień |
-| `RaportSprzedazy.java` | Generowanie statystyk sprzedaży |
-| `Data/klienci.txt` | Plik przechowujący dane stałych klientów |
+| `KawiarniaApp.java` | Main entry point and interactive console menu loop |
+| `Administrator.java` | Administrator panel logic |
+| `Menu.java` | Menu catalog management |
+| `PozycjaMenu.java` | Base class for menu items |
+| `PozycjaJedzenie.java` | Food item specialization |
+| `PozycjaNapoj.java` | Beverage item specialization |
+| `PozycjaDeser.java` | Dessert item specialization |
+| `Klient.java` | Customer & loyalty card model |
+| `BazaKlientow.java` | Persistence layer for registered loyalty customers |
+| `Zamowienie.java` | Order cart and checkout processing |
+| `RaportSprzedazy.java` | Sales statistics and reporting |
+| `Data/klienci.txt` | Text storage file for registered customers |
 
 ---
 
-## 📁 Przechowywanie Danych
+## 📁 Data Storage
 
-- Dane klientów stałych zapisywane są w pliku `src/Data/klienci.txt` (względna ścieżka `Data/klienci.txt` przy uruchomieniu z katalogu `src/`).
-- Menu przechowywane jest w pamięci podczas działania programu.
+- Registered customer records are persisted to `src/Data/klienci.txt` (resolved relative to `Data/klienci.txt` when launched from `src/`).
+- The menu is stored in memory during runtime.
 
 ---
 
-## ▶️ Uruchomienie
+## ▶️ How to Run
 
-1. Upewnij się, że masz zainstalowaną Javę (JDK).
-2. Przejdź do katalogu ze źródłami i skompiluj wszystkie pliki `.java`:
+1. Make sure you have a Java Development Kit (JDK) installed.
+2. Navigate to `src/` and compile all `.java` files:
 
 ```bash
 cd src
 javac *.java
 ```
 
-3. Uruchom główną klasę:
+3. Run the main class:
 
 ```bash
 java KawiarniaApp
@@ -64,25 +66,25 @@ java KawiarniaApp
 
 ---
 
-## 🔐 Dane Logowania Administratorskiego (Demo)
+## 🔐 Demo Admin Credentials
 
 - **Login:** `admin`
-- **Hasło:** `nobushi123`
+- **Password:** `nobushi123`
 
 ---
 
-## 📊 Raporty
+## 📊 Sales Reports
 
-Administrator może generować raporty sprzedaży zawierające:
-- Liczbę zrealizowanych zamówień
-- Łączną kwotę brutto i netto
-- Sumę udzielonych rabatów
-- Średnią wartość zamówienia
+Administrators can generate sales summaries including:
+- Total number of completed orders
+- Total gross and net revenue
+- Total discounts applied
+- Average order value
 
 ---
 
-Projekt demonstruje zastosowanie zasad programowania obiektowego, dziedziczenia, obsługi plików i interfejsu użytkownika w środowisku konsolowym.
+This project demonstrates object-oriented programming, inheritance, file I/O, and console UI design in Java.
 
-## 📄 Licencja
+## 📄 License
 
-Projekt udostępniony na licencji [MIT](./LICENSE).
+Licensed under the [MIT License](./LICENSE).
